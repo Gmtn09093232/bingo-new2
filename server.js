@@ -12,6 +12,8 @@ const server = http.createServer(app);
 const io = socketIo(server);
 const db = require("./db");
 
+
+
 // Create user
 app.post("/register", (req, res) => {
   const { username, balance } = req.body;
@@ -312,6 +314,8 @@ function handleMark(socketId, cellIndex, numberValue) {
         saveUsers();
 
         io.to(socketId).emit('balanceUpdate', winnerUser.balance);
+
+
 io.emit('gameWinner', {
     winnerId: socketId,
     winnerName: player.name,
